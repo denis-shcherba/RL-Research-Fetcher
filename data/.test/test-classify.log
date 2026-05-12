@@ -1,4 +1,0 @@
-[classify] 231 papers to classify
-[classify] --dry-run: skipping claude call, marking all 'unknown'
-[classify] verdicts: {'unknown': 231}; emitting 231 papers
-[classify] full record at /home/shcherba/git/rl-researcher-fetcher/data/last_classification.json

@@ -1,5 +1,5 @@
 # Runtime outputs and state (regeneratable)
-/data/
+/data/*
 !/data/.gitkeep
 
 # Top-level legacy artifact (now lives under data/)

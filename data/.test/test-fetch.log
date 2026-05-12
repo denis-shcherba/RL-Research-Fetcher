@@ -1,5 +1,0 @@
-[fetch] watchlist size: 985
-  [arxiv cs.RO] page start=0, got 200, kept 200
-  [arxiv cs.RO] page start=200, got 200, kept 31
-[fetch] 231 cs.RO papers in 7d window (5.9s)
-[fetch] 231 new papers; 33 include a watched author
