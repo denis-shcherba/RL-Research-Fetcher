@@ -1,0 +1,38 @@
+# Runtime outputs and state (regeneratable)
+/data/
+!/data/.gitkeep
+
+# Top-level legacy artifact (now lives under data/)
+/researchers.json
+
+# Local-only secrets
+~/.paper-tracker.env
+.paper-tracker.env
+
+# Personal copy of interests (template lives at interests.example.txt)
+/config/interests.txt
+
+# Exploratory / scratch
+/scratch/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.claude/
+.idea/
+.DS_Store
+*.swp
+*.swo
