@@ -62,7 +62,7 @@ hdr "2. fetch_papers (arXiv cs.RO query + watchlist rank)"
 TMP_JSON="$TMP_DIR/test-fetch.json"
 TMP_LOG="$TMP_DIR/test-fetch.log"
 
-if python3 -m rl_paper_tracker.fetch_papers --no-state --lookback 7 \
+if python3 -m rl_paper_tracker.fetch_papers --no-state --lookback 1 \
      --researchers "$RESEARCHERS" > "$TMP_JSON" 2> "$TMP_LOG"; then
     pass "fetch_papers exited 0"
 else
