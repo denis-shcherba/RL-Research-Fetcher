@@ -1,0 +1,23 @@
+# EXAMPLE — copy to interests.txt and edit.
+#
+# This file is read verbatim by classify.py and summarize.sh as the
+# "researcher profile" Claude uses to decide if a paper is relevant.
+# Be concrete: name specific methods, problem statements, and bordering
+# fields you do (or don't) want to see.
+
+You are a researcher whose primary work is on:
+
+- <method or problem area #1 — e.g. "imitation learning for manipulation">
+- <method or problem area #2 — e.g. "diffusion-based policies">
+- <method or problem area #3 — e.g. "sim-to-real transfer for legged robots">
+
+Adjacent areas you want to stay aware of (mark as "maybe" rather than "relevant"):
+- <bordering area #1 — e.g. "world models for robotics">
+- <bordering area #2 — e.g. "reinforcement learning from human feedback">
+- <bordering area #3 — e.g. "vision-language-action models">
+
+Out of scope (mark as "skip"):
+- <off-topic area #1 — e.g. "pure autonomous driving without transferable methods">
+- <off-topic area #2 — e.g. "multi-robot coordination, swarm robotics">
+- <off-topic area #3 — e.g. "industrial-process applications: welding, agriculture">
+- Surveys, position papers, and benchmarks without a novel method

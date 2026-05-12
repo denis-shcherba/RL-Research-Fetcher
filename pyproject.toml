@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-paper-tracker"
+version = "0.1.0"
+description = "Daily arXiv robotics paper digest, classified by Claude against your interests."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Denis Shcherba", email = "d.e.shcherba@gmail.com" }]
+license = { text = "MIT" }
+# No runtime dependencies — everything uses the Python stdlib.
+# Claude is invoked as a subprocess (`claude -p`), not as a Python library.
+dependencies = []
+
+[project.scripts]
+rl-fetch-researchers = "rl_paper_tracker.fetch_researchers:main"
+rl-fetch-papers      = "rl_paper_tracker.fetch_papers:main"
+rl-classify          = "rl_paper_tracker.classify:main"
+rl-send              = "rl_paper_tracker.send:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
