@@ -22,6 +22,7 @@ import os
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -30,11 +31,14 @@ from xml.etree import ElementTree as ET
 
 from . import repo_root, state_dir
 
-ARXIV_API = "http://export.arxiv.org/api/query"
+ARXIV_API = "https://export.arxiv.org/api/query"
 NS = {"atom": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 PAGE = 200          # smaller = more reliable than arXiv's 2000 max
 DELAY_S = 3.5       # arXiv asks for >=3s
-RETRIES = 4
+RETRIES = 5
+# Backoff in seconds per attempt index. Long enough to ride out the morning
+# 429s we were seeing — arXiv's burst limiter wants minutes, not seconds.
+BACKOFF_S = [30, 60, 120, 240, 480]
 
 
 def load_seen(state_path: Path) -> set[str]:
@@ -58,10 +62,24 @@ def fetch_page(query: str, start: int) -> bytes:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "paper-tracker/3.0"})
             return urllib.request.urlopen(req, timeout=90).read()
+        except urllib.error.HTTPError as e:
+            last = e
+            # Honor Retry-After when arXiv tells us how long to wait (429/503).
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            try:
+                wait = int(retry_after) if retry_after else BACKOFF_S[attempt]
+            except ValueError:
+                wait = BACKOFF_S[attempt]
+            print(f"  [arxiv] HTTP {e.code} on attempt {attempt + 1}/{RETRIES}; sleeping {wait}s",
+                  file=sys.stderr)
+            time.sleep(wait)
         except Exception as e:
             last = e
-            time.sleep(5 * (attempt + 1))
-    raise RuntimeError(f"arXiv fetch failed: {last}")
+            wait = BACKOFF_S[attempt]
+            print(f"  [arxiv] {type(e).__name__} on attempt {attempt + 1}/{RETRIES}; sleeping {wait}s",
+                  file=sys.stderr)
+            time.sleep(wait)
+    raise RuntimeError(f"arXiv fetch failed after {RETRIES} attempts: {last}")
 
 
 def parse_entries(xml_bytes: bytes):

@@ -37,7 +37,7 @@ fi
 {
   echo "[$(date -Is)] paper-tracker run starting (REPO_ROOT=$REPO_ROOT)"
 
-  PAPERS_JSON="$(python3 -m rl_paper_tracker.fetch_papers)"
+  PAPERS_JSON="$(python3 -m rl_paper_tracker.fetch_papers --lookback 2)"
   N=$(printf '%s' "$PAPERS_JSON" | python3 -c 'import sys,json; print(len(json.load(sys.stdin)))')
   echo "[$(date -Is)] fetched $N new papers"
 
